@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Muscle Beach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Outfit:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.rings{animation:sway 5s ease-in-out infinite;transform-origin:230px -160px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #ffe3b0; color: #0c3b46; font-family: Outfit, 'Trebuchet MS', sans-serif; font-weight: 500; font-size: 17px; line-height: 1.25">
+<svg aria-hidden="true" width="390" height="430" viewBox="0 0 390 430" style="position: absolute; left: 0; top: 0">
+<path fill="#ff5a4e" d="M0 0h390v430h-390z"></path>
+<path fill="#ff7f50" d="M0 128h390v300h-390z"></path><path fill="#ffa552" d="M0 206h390v200h-390z"></path><path fill="#ffc35c" d="M0 268h390v130h-390z"></path>
+<g style="transition: transform .7s cubic-bezier(.2,.8,.2,1); transform: {{sun}}"><circle r="118" fill="#fff0a8"></circle></g>
+<path fill="#138a94" d="M0 326h390v104h-390z"></path>
+<path fill="none" stroke="#ffe3b0" stroke-width="4" stroke-linecap="round" d="M150 342h118M120 356h52M196 356h94M160 370h30M214 370h48"></path>
+<path fill="#0f6c78" d="M0 378C60 366 110 390 180 380S320 366 390 382V430H0z"></path>
+<path fill="#ffe3b0" d="M0 404C70 388 130 414 210 402S330 392 390 404V430H0z"></path>
+<g transform="translate(34 222) scale(1.02 1.02)" fill="none" stroke="#0c3b46" stroke-linecap="round"><path stroke-width="11" d="M0 190C6 120 -4 60 16 0"></path><path stroke-width="0" fill="#0c3b46" d="M16 2C-10 -34 -52 -34 -76 -2C-46 -18 -14 -12 16 2C-22 -8 -56 14 -62 48C-40 18 -14 6 16 2C6 22 2 44 10 66C22 44 24 22 16 2C40 8 62 26 66 54C78 22 54 -4 16 2C48 -14 74 -10 94 10C84 -28 44 -42 16 2C22 -28 8 -52 -14 -62C-12 -38 -2 -14 16 2z"></path></g>
+<g transform="translate(526 0) scale(-1 1)"><g class="rings"><path fill="none" stroke="#0c3b46" stroke-width="3" d="M182 -10V262M284 -10V262"></path>
+<g fill="none" stroke="#ffffff" stroke-width="7"><circle cx="182" cy="276" r="15"></circle><circle cx="284" cy="276" r="15"></circle></g>
+<g fill="none" stroke="#0c3b46" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="13" d="M184 284L198 232L214 194M282 284L268 232L252 194"></path><path stroke-width="34" d="M225 200H241"></path><path stroke-width="30" d="M233 204V262"></path><path stroke-width="17" d="M228 274L286 312L346 300M238 270L300 300L356 284"></path></g>
+<circle cx="233" cy="160" r="17" fill="#0c3b46"></circle><path d="M216 156h34" stroke="#ff5a4e" stroke-width="6"></path></g></g>
+</svg>
+<div style="position: absolute; left: 22px; right: 22px; top: 22px; color: #ffffff">
+<h1 style="margin: 0; width: 210px; font: 400 31px/1.05 Shrikhand, Georgia, serif">Ganzkörper Basics</h1>
+</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 428px; bottom: 20px; display: flex; flex-direction: column">
+<p role="status" style="margin: 0 0 4px; font: 400 23px/1.2 Shrikhand, Georgia, serif; color: #c22f2a">{{message}}</p>
+<sc-for list="{{rows}}" as="e" hint-placeholder-count="4">
+<div style="flex: 1; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0c3b46">
+<div><div style="font-size: 20px; font-weight: 700">{{e.n}}</div><div>{{e.d}}</div></div>
+<div style="display: flex; gap: 6px"><sc-for list="{{e.sets}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.tap}}" aria-pressed="{{s.on}}" aria-label="{{s.label}}" style="width: 46px; height: 46px; border-radius: 50%; font-weight: 700; border: 3px solid {{s.line}}; background: {{s.bg}}; color: {{s.ink}}; transition: background .2s">{{e.r}}</button>
+</sc-for></div>
+</div>
+</sc-for>
+<button onClick="{{finish}}" style="margin-top: 16px; height: 60px; flex: none; border-radius: 30px; background: #c22f2a; color: #ffffff; font: 400 23px/1 Shrikhand, Georgia, serif">{{button}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const EX = [
+{ n: 'Liegestütze', r: '8', u: 'Wdh.', d: '3 × 8' },
+{ n: 'Kniebeugen', r: '15', u: 'Wdh.', d: '3 × 15' },
+{ n: 'Plank', r: '30', u: 'Sekunden', d: '3 × 30 s' },
+{ n: 'Glute Bridge', r: '12', u: 'Wdh.', d: '3 × 12' }
+];
+class Component extends DCLogic {
+state = { on: [true, true, true, true, true, false, false, false, false, false, false, false], done: false, cur: 1 };
+tap(i, k) {
+const on = this.state.on.slice();
+on[i * 3 + k] = !on[i * 3 + k];
+this.setState({ on, done: false });
+}
+next(i) {
+const on = this.state.on.slice();
+const k = [0, 1, 2].find((x) => !on[i * 3 + x]);
+if (k === undefined) return;
+on[i * 3 + k] = true;
+let cur = i;
+if (k === 2) { const open = [0, 1, 2, 3].find((e) => [0, 1, 2].some((x) => !on[e * 3 + x])); if (open !== undefined) cur = open; }
+this.setState({ on, cur });
+}
+finish() { this.setState(this.state.done ? { done: false, on: Array(12).fill(false), cur: 0 } : { done: true, on: Array(12).fill(true) }); }
+renderVals() {
+const { on, done, cur } = this.state;
+const n = on.filter(Boolean).length;
+const base = { finish: () => this.finish(), button: done ? 'Nochmals ansehen' : 'Workout abhaken' };
+return { ...base, sun: `translate(150px, ${372 - n * 14.5}px)`,
+message: n === 12 ? 'Die Sonne steht ganz oben' : n === 0 ? 'Mit jedem Satz steigt die Sonne' : `Noch ${12 - n} ${n === 11 ? 'Satz' : 'Sätze'} bis ganz oben`,
+rows: EX.map((e, i) => ({ ...e, sets: [0, 1, 2].map((k) => { const x = on[i * 3 + k]; return { on: x, tap: () => this.tap(i, k), label: `${e.n}, Satz ${k + 1}`, bg: x ? '#138a94' : 'transparent', bg2: '', line: x ? '#138a94' : '#0c3b46', ink: x ? '#ffffff' : '#0c3b46', ...(x ? { bg: '#0f6c78', line: '#0f6c78' } : {}) }; }) })) };
+}
+}
+</script>
+</body>
+</html>

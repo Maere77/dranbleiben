@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kraft klauen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&amp;family=Instrument+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hit:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #ff4a1c; color: #2a0500; font-family: 'Instrument Sans', Arial, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">
+<svg aria-hidden="true" width="390" height="500" viewBox="0 0 390 500" style="position: absolute; left: 0; top: 0">
+<defs><filter id="big" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="22" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="74" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.22 1.00 0.95 0.55 0.22 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.02 0.50 0.96 0.28 0.02 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.00 0.36 1.00 0.20 0.00 0.36 1.00 0.69 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="44.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter><filter id="mid" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="10" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="34" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.22 1.00 0.95 0.55 0.22 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.02 0.50 0.96 0.28 0.02 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.00 0.36 1.00 0.20 0.00 0.36 1.00 0.69 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="20.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter><filter id="small" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="6" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="19" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.22 1.00 0.95 0.55 0.22 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.02 0.50 0.96 0.28 0.02 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.00 0.36 1.00 0.20 0.00 0.36 1.00 0.69 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="11.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter></defs>
+<path fill="#e2340a" d="M0 372C90 340 300 340 390 372V500H0z"></path>
+<ellipse cx="104" cy="446" rx="{{shadeA}}" ry="12" fill="#a82100"></ellipse><ellipse cx="280" cy="398" rx="{{shadeB}}" ry="12" fill="#a82100"></ellipse>
+<g style="transform: {{foe}}; transition: transform .6s cubic-bezier(.3,1.5,.5,1)"><g filter="url(#mid)"><path d="M-56 -84C-112 -124 -146 -56 -122 6C-108 26 -84 -4 -62 -34zM56 -84C112 -124 146 -56 122 6C108 26 84 -4 62 -34z"></path></g>
+<g filter="url(#big)"><ellipse cx="0" cy="-32" rx="86" ry="76"></ellipse><ellipse cx="0" cy="70" rx="106" ry="62"></ellipse><circle cx="-70" cy="120" r="28"></circle><circle cx="70" cy="120" r="28"></circle></g>
+<g filter="url(#mid)"><circle cx="-62" cy="66" r="25"></circle><circle cx="62" cy="66" r="25"></circle></g>
+<g filter="url(#mid)"><ellipse cx="0" cy="-4" rx="49" ry="33"></ellipse></g>
+<g fill="#2a0500"><ellipse cx="-16" cy="-6" rx="7" ry="12"></ellipse><ellipse cx="16" cy="-6" rx="7" ry="12"></ellipse></g>
+<path d="M-32 42Q0 26 32 42" fill="none" stroke="#2a0500" stroke-width="7" stroke-linecap="round"></path><path fill="#ffffff" d="M-27 41L-20 22L-12 35zM27 41L20 22L12 35z"></path>
+<sc-if value="{{awake}}" hint-placeholder-val="{{ true }}"><g><circle cx="-36" cy="-54" r="15" fill="#ffffff"></circle><circle cx="36" cy="-54" r="15" fill="#ffffff"></circle><circle cx="-32" cy="-51" r="8" fill="#2a0500"></circle><circle cx="32" cy="-51" r="8" fill="#2a0500"></circle><path d="M-60 -78L-20 -62M60 -78L20 -62" stroke="#2a0500" stroke-width="11" stroke-linecap="round"></path></g></sc-if>
+<sc-if value="{{dead}}" hint-placeholder-val="{{ false }}"><path d="M-48 -66L-24 -42M-24 -66L-48 -42M24 -66L48 -42M48 -66L24 -42" stroke="#2a0500" stroke-width="8" stroke-linecap="round"></path></sc-if></g>
+<g filter="url(#small)"><sc-for list="{{drops}}" as="d" hint-placeholder-count="5"><circle cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}"></circle></sc-for></g>
+<g style="transform: {{you}}; transition: transform .6s cubic-bezier(.3,1.5,.5,1)"><g filter="url(#small)" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="36" d="M0 -58h.1"></path><path stroke-width="17" d="M-18 -26L-46 -20L-46 -54M18 -26L46 -20L46 -54"></path><path stroke-width="38" d="M0 -20V2"></path><path stroke-width="19" d="M-9 14L-18 64M9 14L18 64"></path></g>
+<path d="M-17 -64Q0 -58 17 -64" fill="none" stroke="#1a2bff" stroke-width="8"></path><path d="M16 -64l15 -7l-4 13z" fill="#1a2bff"></path><g fill="#2a0500"><circle cx="-6" cy="-53" r="2.6"></circle><circle cx="7" cy="-53" r="2.6"></circle></g></g>
+</svg>
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: 800 28px/1.05 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.03em">{{headline}}</h1>
+<p role="status" style="margin: 0">{{message}}</p>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 474px; bottom: 0; box-sizing: border-box; padding: 20px 20px 14px; border-radius: 34px 34px 0 0; background: #ffffff; display: flex; flex-direction: column">
+<div style="display: flex; gap: 5px"><sc-for list="{{track}}" as="t" hint-placeholder-count="12"><span style="flex: 1; height: 14px; border-radius: 7px; margin-right: {{t.gap}}; background: {{t.bg}}"></span></sc-for></div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 800 25px/1.05 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.03em">{{name}}</span><span>{{setText}}</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font: 800 74px/.9 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.06em">{{number}}</span><span>{{unit}}</span></div>
+</div>
+<button class="hit" onClick="{{hit}}" style="flex: none; height: 76px; border-radius: 38px; color: #2a0500; font: 800 23px/1 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.03em; background: linear-gradient(180deg, #ffffff 0%, #ffd9cd 40%, #ff7a55 51%, #ffe4db 66%, #ffffff 100%); box-shadow: inset 0 0 0 3px #2a0500">{{hitText}}</button>
+<button onClick="{{finish}}" style="flex: none; height: 48px; margin-top: 6px; font-weight: 700">{{button}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const EX = [
+{ n: 'Liegestütze', r: '8', u: 'Wdh.', d: '3 × 8' },
+{ n: 'Kniebeugen', r: '15', u: 'Wdh.', d: '3 × 15' },
+{ n: 'Plank', r: '30', u: 'Sekunden', d: '3 × 30 s' },
+{ n: 'Glute Bridge', r: '12', u: 'Wdh.', d: '3 × 12' }
+];
+class Component extends DCLogic {
+state = { on: [true, true, true, true, true, false, false, false, false, false, false, false], done: false, cur: 1 };
+tap(i, k) {
+const on = this.state.on.slice();
+on[i * 3 + k] = !on[i * 3 + k];
+this.setState({ on, done: false });
+}
+next(i) {
+const on = this.state.on.slice();
+const k = [0, 1, 2].find((x) => !on[i * 3 + x]);
+if (k === undefined) return;
+on[i * 3 + k] = true;
+let cur = i;
+if (k === 2) { const open = [0, 1, 2, 3].find((e) => [0, 1, 2].some((x) => !on[e * 3 + x])); if (open !== undefined) cur = open; }
+this.setState({ on, cur });
+}
+finish() { this.setState(this.state.done ? { done: false, on: Array(12).fill(false), cur: 0 } : { done: true, on: Array(12).fill(true) }); }
+renderVals() {
+const { on, done, cur } = this.state;
+const n = on.filter(Boolean).length;
+const base = { finish: () => this.finish(), button: done ? 'Nochmals ansehen' : 'Workout abhaken' };
+const left = 12 - n, dead = left === 0;
+const e = EX[cur], c = [0, 1, 2].filter((k) => on[cur * 3 + k]).length;
+const a = 0.72 + n * 0.085, b = 1.12 - n * 0.066;
+return { ...base, dead, awake: !dead, name: dead ? 'Geschafft' : e.n, number: dead ? '12' : e.r, unit: dead ? 'Sätze' : e.u,
+setText: dead ? 'Alle Übungen gemacht' : `Satz ${Math.min(3, c + 1)} von 3`, hit: () => (dead ? this.finish() : this.next(cur)), hitText: dead ? 'Neue Runde' : 'Satz gemacht',
+button: dead ? 'Zurück auf Anfang' : 'Ganzes Workout abhaken',
+headline: dead ? 'Jetzt bist du der Grosse' : n < 6 ? 'Klau ihm die Kraft' : 'Du bist stärker',
+message: dead ? 'Vom Schweinehund ist nur ein Ferkel übrig.' : `Mit jedem Satz wächst du und er schrumpft. Noch ${left}.`,
+you: `translate(104px, ${446 - 72 * a}px) scale(${a})`, foe: `translate(280px, ${398 - 146 * b}px) scale(${b})`, shadeA: 44 * a, shadeB: 118 * b,
+drops: dead || n === 0 ? [] : [[196, 236, 13], [172, 256, 9], [154, 280, 6], [214, 262, 6]].map(([x, y, r]) => ({ x, y: y + 24, r })),
+track: on.map((x, i) => ({ bg: i < n ? '#ff4a1c' : '#ffd9cd', gap: i % 3 === 2 && i < 11 ? '7px' : '0px' })) };
+}
+}
+</script>
+</body>
+</html>

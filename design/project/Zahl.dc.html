@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Grosse Zahl</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.big:active .num{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: {{bg}}; color: #17090f; font-family: Anybody, Impact, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15; transition: background .35s">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{level}}; background: {{fill}}; transition: height .5s cubic-bezier(.2,.9,.2,1), background .35s"></div>
+<button class="big" onClick="{{hit}}" aria-label="{{hitLabel}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 664px; box-sizing: border-box; padding: 26px 20px 0; text-align: left; display: flex; flex-direction: column; justify-content: space-between; color: #17090f">
+<span style="font-size: 46px; font-weight: 900; font-stretch: 75%; line-height: .95">{{name}}</span>
+<span class="num" style="display: block; align-self: center; font-size: {{size}}; font-weight: 900; font-stretch: {{stretch}}; line-height: .8; letter-spacing: -.04em; transition: transform .12s">{{number}}</span>
+<span style="display: flex; justify-content: space-between; align-items: flex-end; font-size: 24px; font-weight: 800; padding-bottom: 8px"><span>{{unit}}</span><span>{{setText}}</span></span>
+</button>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; box-sizing: border-box; padding: 12px 20px 20px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" aria-pressed="{{t.active}}" style="height: 66px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; box-shadow: inset 0 {{t.bar}} 0 #17090f; padding-top: 14px; box-sizing: border-box; font-size: 15px; font-weight: 700; font-stretch: 75%"><span>{{t.n}}</span><span>{{t.count}}</span></button>
+</sc-for></div>
+<button onClick="{{finish}}" style="height: 62px; background: #17090f; color: #ffffff; font-size: 23px; font-weight: 800; font-stretch: 100%">{{button}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const EX = [
+{ n: 'Liegestütze', r: '8', u: 'Wdh.', d: '3 × 8' },
+{ n: 'Kniebeugen', r: '15', u: 'Wdh.', d: '3 × 15' },
+{ n: 'Plank', r: '30', u: 'Sekunden', d: '3 × 30 s' },
+{ n: 'Glute Bridge', r: '12', u: 'Wdh.', d: '3 × 12' }
+];
+class Component extends DCLogic {
+state = { on: [true, true, true, true, true, false, false, false, false, false, false, false], done: false, cur: 1 };
+tap(i, k) {
+const on = this.state.on.slice();
+on[i * 3 + k] = !on[i * 3 + k];
+this.setState({ on, done: false });
+}
+next(i) {
+const on = this.state.on.slice();
+const k = [0, 1, 2].find((x) => !on[i * 3 + x]);
+if (k === undefined) return;
+on[i * 3 + k] = true;
+let cur = i;
+if (k === 2) { const open = [0, 1, 2, 3].find((e) => [0, 1, 2].some((x) => !on[e * 3 + x])); if (open !== undefined) cur = open; }
+this.setState({ on, cur });
+}
+finish() { this.setState(this.state.done ? { done: false, on: Array(12).fill(false), cur: 0 } : { done: true, on: Array(12).fill(true) }); }
+renderVals() {
+const { on, done, cur } = this.state;
+const n = on.filter(Boolean).length;
+const base = { finish: () => this.finish(), button: done ? 'Nochmals ansehen' : 'Workout abhaken' };
+const LOOK = [['#ffc2b0', '#ff5a36', '400px', '150%'], ['#ffd6ec', '#ff7ac1', '430px', '60%'], ['#bfe3ff', '#45a8ff', '430px', '56%'], ['#fff0a3', '#ffd000', '430px', '62%']];
+const e = EX[cur], look = LOOK[cur];
+const count = (i) => [0, 1, 2].filter((k) => on[i * 3 + k]).length;
+const c = count(cur);
+return { ...base, name: e.n, number: e.r, unit: e.u, bg: look[0], fill: look[1], size: look[2], stretch: look[3],
+level: `${Math.round(180 + (c / 3) * 664)}px`, hit: () => this.next(cur), hitLabel: `${e.n}, ${e.r} ${e.u}, nächsten Satz abhaken`,
+setText: c === 3 ? 'Geschafft' : `Satz ${c + 1} von 3`,
+tabs: EX.map((x, i) => ({ n: x.n, active: i === cur, bar: i === cur ? '8px' : '2px', count: `${count(i)}/3`, pick: () => this.setState({ cur: i }) })) };
+}
+}
+</script>
+</body>
+</html>

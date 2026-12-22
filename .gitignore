@@ -1,0 +1,7 @@
+# Signaturschlüssel, nie veröffentlichen
+*.jks
+*.keystore
+signing.pass
+
+dist/
+*.apk

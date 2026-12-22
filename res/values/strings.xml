@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dranbleiben</string>
+    <string name="share_label">Als Workout speichern</string>
+    <string name="privacy">Dranbleiben liest deine Schritte von heute aus Health Connect und zeigt sie neben deinem Tagesziel an.\n\nDie Schritte bleiben auf deinem Handy. Die App speichert sie nicht und sendet sie nirgendwohin.\n\nDu kannst die Erlaubnis jederzeit in Health Connect entziehen.</string>
+</resources>

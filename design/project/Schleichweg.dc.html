@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Anschleichen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&amp;family=Instrument+Sans:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #ff67ba; color: #3a0028; font-family: 'Instrument Sans', Arial, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">
+<svg aria-hidden="true" width="390" height="690" viewBox="0 0 390 690" style="position: absolute; left: 0; top: 0">
+<defs><filter id="big" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="22" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="74" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.25 1.00 0.95 0.55 0.25 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.00 0.50 0.96 0.28 0.00 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.20 0.78 1.00 0.43 0.20 0.78 1.00 0.86 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="44.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter><filter id="mid" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="10" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="34" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.25 1.00 0.95 0.55 0.25 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.00 0.50 0.96 0.28 0.00 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.20 0.78 1.00 0.43 0.20 0.78 1.00 0.86 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="20.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter><filter id="small" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"></feGaussianBlur>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"></feColorMatrix>
+<feGaussianBlur in="shape" stdDeviation="6" result="height"></feGaussianBlur>
+<feDiffuseLighting in="height" surfaceScale="19" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"></feDistantLight></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"></feGaussianBlur>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.25 1.00 0.95 0.55 0.25 1.00 0.98 0.95 1.00 1.00"></feFuncR><feFuncG type="table" tableValues="0.00 0.50 0.96 0.28 0.00 0.50 0.98 0.75 1.00 1.00"></feFuncG><feFuncB type="table" tableValues="0.20 0.78 1.00 0.43 0.20 0.78 1.00 0.86 1.00 1.00"></feFuncB></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="11.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"></feDistantLight></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"></feComposite><feComposite in="spec" in2="shape" operator="in" result="gloss"></feComposite>
+<feMerge><feMergeNode in="metal"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge></filter></defs>
+<path d="M90 622H300A48 48 0 0 0 300 526H90A48 48 0 0 1 90 430H300A48 48 0 0 0 300 334H90A48 48 0 0 1 90 238" fill="none" stroke="#e03f98" stroke-width="54" stroke-linecap="round"></path>
+<ellipse cx="256" cy="262" rx="104" ry="12" fill="#c92a80"></ellipse>
+<g style="transform: {{foe}}; transition: transform .5s"><g filter="url(#mid)"><path d="M-56 -84C-112 -124 -146 -56 -122 6C-108 26 -84 -4 -62 -34zM56 -84C112 -124 146 -56 122 6C108 26 84 -4 62 -34z"></path></g>
+<g filter="url(#big)"><ellipse cx="0" cy="-32" rx="86" ry="76"></ellipse><ellipse cx="0" cy="70" rx="106" ry="62"></ellipse><circle cx="-70" cy="120" r="28"></circle><circle cx="70" cy="120" r="28"></circle></g>
+<g filter="url(#mid)"><circle cx="-62" cy="66" r="25"></circle><circle cx="62" cy="66" r="25"></circle></g>
+<g filter="url(#mid)"><ellipse cx="0" cy="-4" rx="49" ry="33"></ellipse></g>
+<g fill="#3a0028"><ellipse cx="-16" cy="-6" rx="7" ry="12"></ellipse><ellipse cx="16" cy="-6" rx="7" ry="12"></ellipse></g>
+<path d="M-32 42Q0 26 32 42" fill="none" stroke="#3a0028" stroke-width="7" stroke-linecap="round"></path><path fill="#ffffff" d="M-27 41L-20 22L-12 35zM27 41L20 22L12 35z"></path>
+<sc-if value="{{awake}}" hint-placeholder-val="{{ true }}"><g><circle cx="-36" cy="-54" r="15" fill="#ffffff"></circle><circle cx="36" cy="-54" r="15" fill="#ffffff"></circle><circle cx="-32" cy="-51" r="8" fill="#3a0028"></circle><circle cx="32" cy="-51" r="8" fill="#3a0028"></circle><path d="M-60 -78L-20 -62M60 -78L20 -62" stroke="#3a0028" stroke-width="11" stroke-linecap="round"></path></g></sc-if>
+<sc-if value="{{dead}}" hint-placeholder-val="{{ false }}"><path d="M-48 -66L-24 -42M-24 -66L-48 -42M24 -66L48 -42M48 -66L24 -42" stroke="#3a0028" stroke-width="8" stroke-linecap="round"></path></sc-if><sc-if value="{{asleep}}" hint-placeholder-val="{{ true }}"><g fill="none" stroke="#3a0028" stroke-width="7" stroke-linecap="round"><path d="M-54 -50Q-38 -36 -22 -50M22 -50Q38 -36 54 -50"></path></g></sc-if></g>
+<g filter="url(#mid)"><path d="M90 622H300A48 48 0 0 0 300 526H90A48 48 0 0 1 90 430H300A48 48 0 0 0 300 334H90A48 48 0 0 1 90 238" fill="none" stroke="#000000" stroke-width="44" stroke-linecap="round" stroke-dasharray="{{dash}}" style="transition: stroke-dasharray .5s"></path></g>
+<g style="transform: {{you}}; transition: transform .5s"><g filter="url(#small)"><circle r="31"></circle></g><path d="M-29 -11Q0 -1 29 -11" fill="none" stroke="#1a2bff" stroke-width="10"></path><path d="M27 -12l18 -9l-4 17z" fill="#1a2bff"></path><g fill="#3a0028"><circle cx="-9" cy="6" r="4"></circle><circle cx="11" cy="6" r="4"></circle></g><path d="M-5 16Q1 21 8 16" fill="none" stroke="#3a0028" stroke-width="3.5" stroke-linecap="round"></path></g>
+</svg>
+<h1 style="position: absolute; left: 20px; top: 22px; width: 350px; margin: 0; font: 800 25px/1.08 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.03em">{{headline}}</h1>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><p style="position: absolute; left: 80px; width: 230px; top: {{l.top}}; margin: 0; text-align: center; font-weight: 700">{{l.t}}</p></sc-for>
+<sc-for list="{{nodes}}" as="s" hint-placeholder-count="12"><button onClick="{{s.go}}" aria-label="{{s.label}}" aria-pressed="{{s.on}}" style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: 44px; height: 44px; border-radius: 50%; font-weight: 700; font-size: 18px; transform: scale({{s.k}}); color: {{s.c}}; background: {{s.bg}}; opacity: {{s.o}}">{{s.r}}</button></sc-for>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 14px">
+<p role="status" style="margin: 0; text-align: center; font-size: 18px">{{message}}</p>
+<button onClick="{{finish}}" style="height: 60px; border-radius: 30px; color: #3a0028; font: 800 18px/1 Unbounded, 'Arial Black', sans-serif; letter-spacing: -.02em; background: linear-gradient(180deg, #ffffff 0%, #ffdcef 42%, #ff9bd2 51%, #ffeaf5 64%, #ffffff 100%)">{{button}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const EX = [
+{ n: 'Liegestütze', r: '8', u: 'Wdh.', d: '3 × 8' },
+{ n: 'Kniebeugen', r: '15', u: 'Wdh.', d: '3 × 15' },
+{ n: 'Plank', r: '30', u: 'Sekunden', d: '3 × 30 s' },
+{ n: 'Glute Bridge', r: '12', u: 'Wdh.', d: '3 × 12' }
+];
+class Component extends DCLogic {
+state = { on: [true, true, true, true, true, false, false, false, false, false, false, false], done: false, cur: 1 };
+tap(i, k) {
+const on = this.state.on.slice();
+on[i * 3 + k] = !on[i * 3 + k];
+this.setState({ on, done: false });
+}
+next(i) {
+const on = this.state.on.slice();
+const k = [0, 1, 2].find((x) => !on[i * 3 + x]);
+if (k === undefined) return;
+on[i * 3 + k] = true;
+let cur = i;
+if (k === 2) { const open = [0, 1, 2, 3].find((e) => [0, 1, 2].some((x) => !on[e * 3 + x])); if (open !== undefined) cur = open; }
+this.setState({ on, cur });
+}
+finish() { this.setState(this.state.done ? { done: false, on: Array(12).fill(false), cur: 0 } : { done: true, on: Array(12).fill(true) }); }
+renderVals() {
+const { on, done, cur } = this.state;
+const n = on.filter(Boolean).length;
+const base = { finish: () => this.finish(), button: done ? 'Nochmals ansehen' : 'Workout abhaken' };
+const NODES = [[90, 622], [195, 622], [300, 622], [300, 526], [195, 526], [90, 526], [90, 430], [195, 430], [300, 430], [300, 334], [195, 334], [90, 334]], STEPS = [0, 0.1, 105.1, 210.1, 360.9, 465.9, 570.9, 721.7, 826.7, 931.7, 1082.5, 1187.5, 1443.2], YS = [622, 526, 430, 334];
+const left = 12 - n, dead = left === 0;
+const goTo = (i) => this.setState({ on: on.map((_, k) => (k < (n === i + 1 ? i : i + 1))), done: false });
+const at = dead ? [90, 238] : n === 0 ? [48, YS[0]] : NODES[n - 1];
+return { ...base, dead, awake: !dead && n >= 6, asleep: !dead && n < 6,
+headline: dead ? 'Der Schweinehund gibt auf' : n < 6 ? 'Pst, der Schweinehund schläft' : 'Er ist wach. Jetzt schnell!',
+message: dead ? 'Alle 12 Sätze gemacht.' : `Noch ${left} ${left === 1 ? 'Satz' : 'Sätze'} bis zum Schweinehund`,
+foe: dead ? 'translate(256px, 218px) scale(.76, .32)' : 'translate(256px, 166px) scale(.68)',
+you: `translate(${at[0]}px, ${at[1]}px)`, dash: `${n ? STEPS[n - 1 + (dead ? 1 : 0)] || 0.1 : 0} 3000`,
+labels: EX.map((e, i) => ({ t: `${e.n}, ${e.d}`, top: `${YS[i] - 57}px` })),
+nodes: NODES.map(([x, y], i) => ({ x: `${x - 22}px`, y: `${y - 22}px`, on: i < n, r: EX[Math.floor(i / 3)].r, go: () => goTo(i), label: `${EX[Math.floor(i / 3)].n}, Satz ${(i % 3) + 1}`, bg: i < n ? '#3a0028' : '#ffffff', c: i < n ? '#ffffff' : '#3a0028', k: i < n ? 0.72 : 1, o: i === n - 1 && !dead ? 0 : 1 })) };
+}
+}
+</script>
+</body>
+</html>

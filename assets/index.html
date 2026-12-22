@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:">
+<title>Dranbleiben</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Filter, die eine Silhouette in flüssiges Metall verwandeln -->
+<svg id="filters" width="0" height="0" aria-hidden="true">
+<defs><filter id="big" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="22" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="74" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"/></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"/>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.02 0.50 0.95 0.28 0.02 0.50 0.98 0.75 1.00 1.00"/><feFuncG type="table" tableValues="0.03 0.58 0.96 0.32 0.03 0.58 0.98 0.78 1.00 1.00"/><feFuncB type="table" tableValues="0.28 0.98 1.00 0.54 0.28 0.98 1.00 0.94 1.00 1.00"/></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="44.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"/></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"/><feComposite in="spec" in2="shape" operator="in" result="gloss"/>
+<feMerge><feMergeNode in="metal"/><feMergeNode in="gloss"/></feMerge></filter><filter id="mid" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="10" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="34" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"/></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"/>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.02 0.50 0.95 0.28 0.02 0.50 0.98 0.75 1.00 1.00"/><feFuncG type="table" tableValues="0.03 0.58 0.96 0.32 0.03 0.58 0.98 0.78 1.00 1.00"/><feFuncB type="table" tableValues="0.28 0.98 1.00 0.54 0.28 0.98 1.00 0.94 1.00 1.00"/></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="20.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"/></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"/><feComposite in="spec" in2="shape" operator="in" result="gloss"/>
+<feMerge><feMergeNode in="metal"/><feMergeNode in="gloss"/></feMerge></filter><filter id="small" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/>
+<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -11" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="6" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="19" diffuseConstant="1.05" lighting-color="#ffffff" result="rough"><feDistantLight azimuth="238" elevation="48"/></feDiffuseLighting>
+<feGaussianBlur in="rough" stdDeviation="1.6" result="light"/>
+<feComponentTransfer in="light" result="bands"><feFuncR type="table" tableValues="0.02 0.50 0.95 0.28 0.02 0.50 0.98 0.75 1.00 1.00"/><feFuncG type="table" tableValues="0.03 0.58 0.96 0.32 0.03 0.58 0.98 0.78 1.00 1.00"/><feFuncB type="table" tableValues="0.28 0.98 1.00 0.54 0.28 0.98 1.00 0.94 1.00 1.00"/></feComponentTransfer>
+<feSpecularLighting in="height" surfaceScale="11.4" specularConstant="1.1" specularExponent="38" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="238" elevation="55"/></feSpecularLighting>
+<feComposite in="bands" in2="shape" operator="in" result="metal"/><feComposite in="spec" in2="shape" operator="in" result="gloss"/>
+<feMerge><feMergeNode in="metal"/><feMergeNode in="gloss"/></feMerge></filter></defs>
+</svg>
+<!-- Beide Figuren sind in ihrer grössten Grösse gezeichnet und werden nur verkleinert. So rechnet das Handy die Filter nicht bei jeder Bewegung neu. -->
+<template id="scene">
+<svg class="foe" viewBox="-150 -120 300 276" aria-hidden="true">
+<ellipse cx="0" cy="142" rx="122" ry="12" fill="#0d17a8"/>
+<g filter="url(#mid)"><path d="M-56 -84C-112 -124 -146 -56 -122 6C-108 26 -84 -4 -62 -34zM56 -84C112 -124 146 -56 122 6C108 26 84 -4 62 -34z"/></g>
+<g filter="url(#big)"><ellipse cx="0" cy="-32" rx="86" ry="76"/><ellipse cx="0" cy="70" rx="106" ry="62"/><circle cx="-70" cy="120" r="28"/><circle cx="70" cy="120" r="28"/></g>
+<g filter="url(#mid)"><circle cx="-62" cy="66" r="25"/><circle cx="62" cy="66" r="25"/></g>
+<g filter="url(#mid)"><ellipse cx="0" cy="-4" rx="49" ry="33"/></g>
+<g fill="#0a1177"><ellipse cx="-16" cy="-6" rx="7" ry="12"/><ellipse cx="16" cy="-6" rx="7" ry="12"/></g>
+<path d="M-32 42Q0 26 32 42" fill="none" stroke="#0a1177" stroke-width="7" stroke-linecap="round"/><path fill="#ffffff" d="M-27 41L-20 22L-12 35zM27 41L20 22L12 35z"/>
+<g class="awake"><g><circle cx="-36" cy="-54" r="15" fill="#ffffff"/><circle cx="36" cy="-54" r="15" fill="#ffffff"/><circle cx="-32" cy="-51" r="8" fill="#0a1177"/><circle cx="32" cy="-51" r="8" fill="#0a1177"/><path d="M-60 -78L-20 -62M60 -78L20 -62" stroke="#0a1177" stroke-width="11" stroke-linecap="round"/></g></g>
+<g class="dead"><path d="M-48 -66L-24 -42M-24 -66L-48 -42M24 -66L48 -42M48 -66L24 -42" stroke="#0a1177" stroke-width="8" stroke-linecap="round"/></g>
+</svg>
+<svg class="you" viewBox="-62 -84 124 166" aria-hidden="true">
+<ellipse cx="0" cy="73" rx="44" ry="7" fill="#0d17a8"/>
+<g filter="url(#small)" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="36" d="M0 -58h.1"/><path stroke-width="17" d="M-18 -26L-46 -20L-46 -54M18 -26L46 -20L46 -54"/><path stroke-width="38" d="M0 -20V2"/><path stroke-width="19" d="M-9 14L-18 64M9 14L18 64"/></g>
+<path d="M-17 -64Q0 -58 17 -64" fill="none" stroke="#ff5a36" stroke-width="8"/><path d="M16 -64l15 -7l-4 13z" fill="#ff5a36"/><g fill="#0a1177"><circle cx="-6" cy="-53" r="2.6"/><circle cx="7" cy="-53" r="2.6"/></g>
+</svg>
+</template>
+<main id="view"></main>
+<div id="timer" role="status" hidden></div>
+<nav id="nav" aria-label="Bereiche"></nav>
+<div id="toast" role="status"></div>
+<div id="story" role="dialog" aria-label="Rückblick" hidden></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
